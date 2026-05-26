@@ -1,0 +1,608 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body, #eid-root {
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    direction: rtl;
+    background: #2d1a0e;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  #eid-root {
+    position: relative;
+    width: 100%;
+  }
+
+  /* Background pattern */
+  .bg-pattern {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(180,120,40,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(120,60,20,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(60,20,5,0.5) 0%, transparent 80%),
+      linear-gradient(160deg, #1a0d05 0%, #2d1a0e 40%, #1f0f06 100%);
+    z-index: 0;
+  }
+
+  /* Stars */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #f5d78e;
+    border-radius: 50%;
+    animation: twinkle 2.5s ease-in-out infinite;
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 0.9; transform: scale(1); }
+  }
+
+  /* Lanterns */
+  .lanterns {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-around;
+    padding-top: 0;
+    pointer-events: none;
+  }
+
+  .lantern-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: sway 3s ease-in-out infinite;
+  }
+
+  .lantern-wrap:nth-child(2) { animation-delay: 0.5s; }
+  .lantern-wrap:nth-child(3) { animation-delay: 1s; }
+  .lantern-wrap:nth-child(4) { animation-delay: 1.5s; }
+  .lantern-wrap:nth-child(5) { animation-delay: 0.8s; }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  .lantern-rope {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, rgba(180,140,60,0.8), rgba(180,140,60,0.3));
+  }
+
+  .lantern-body {
+    width: 28px;
+    height: 42px;
+    background: linear-gradient(135deg, #e8a020, #c06010, #a04000);
+    border-radius: 40% 40% 50% 50% / 30% 30% 40% 40%;
+    position: relative;
+    box-shadow: 0 0 18px rgba(240,160,40,0.7), inset 0 0 8px rgba(255,220,100,0.4);
+    border: 1px solid rgba(240,180,60,0.5);
+    overflow: hidden;
+  }
+
+  .lantern-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(255,220,100,0.5) 0%, transparent 70%);
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  .lantern-bottom {
+    width: 10px;
+    height: 12px;
+    background: linear-gradient(to bottom, #c06010, #804000);
+    border-radius: 0 0 50% 50%;
+  }
+
+  /* Rope line across top */
+  .rope-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, rgba(160,110,40,0.7) 20%, rgba(160,110,40,0.7) 80%, transparent);
+    z-index: 2;
+  }
+
+  /* Main content */
+  .content {
+    position: relative;
+    z-index: 10;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 100px 24px 60px;
+    text-align: center;
+  }
+
+  /* Bismillah */
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    color: rgba(240,200,100,0.7);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    animation: fadeUp 1s ease both;
+  }
+
+  /* Moon and star decoration */
+  .moon-deco {
+    font-size: 52px;
+    margin-bottom: 8px;
+    animation: fadeUp 1s ease 0.2s both;
+    filter: drop-shadow(0 0 20px rgba(240,200,80,0.5));
+    display: block;
+  }
+
+  /* Eid title */
+  .eid-title {
+    font-family: 'Amiri', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: #f5d97e;
+    text-shadow: 0 0 30px rgba(240,200,80,0.5), 0 2px 4px rgba(0,0,0,0.5);
+    line-height: 1.2;
+    margin-bottom: 6px;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+
+  .eid-sub {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: #e8b860;
+    margin-bottom: 30px;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 auto 30px;
+    width: fit-content;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .divider-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(240,190,80,0.6));
+  }
+
+  .divider-line.left {
+    background: linear-gradient(to left, transparent, rgba(240,190,80,0.6));
+  }
+
+  .divider-diamond {
+    width: 8px;
+    height: 8px;
+    background: #f5d97e;
+    transform: rotate(45deg);
+  }
+
+  /* Greeting messages */
+  .greetings {
+    animation: fadeUp 1s ease 0.6s both;
+    margin-bottom: 36px;
+  }
+
+  .greeting-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(240,190,80,0.2);
+    border-radius: 16px;
+    padding: 22px 28px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s;
+  }
+
+  .greeting-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(240,190,80,0.4), transparent);
+  }
+
+  .greeting-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(240,190,80,0.4);
+  }
+
+  .greeting-text {
+    font-family: 'Amiri', serif;
+    font-size: 26px;
+    color: #f5e8c0;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .greeting-name {
+    font-size: 22px;
+    color: #f5d97e;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* Tea section */
+  .tea-section {
+    animation: fadeUp 1s ease 0.8s both;
+    margin-top: 20px;
+  }
+
+  .tea-card {
+    background: linear-gradient(145deg, rgba(80,35,10,0.6), rgba(50,20,5,0.8));
+    border: 1px solid rgba(180,120,40,0.35);
+    border-radius: 20px;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tea-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(200,140,40,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .tea-label {
+    font-size: 13px;
+    color: rgba(240,190,80,0.6);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  /* Animated Tea Cup */
+  .tea-cup-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 24px;
+  }
+
+  .tea-cup-svg {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 20px rgba(180,100,20,0.5));
+  }
+
+  /* Steam animation */
+  .steam-path {
+    animation: steam-rise 2s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  .steam-path:nth-child(2) { animation-delay: 0.4s; }
+  .steam-path:nth-child(3) { animation-delay: 0.8s; }
+
+  @keyframes steam-rise {
+    0% { opacity: 0; transform: translateY(0) scaleX(1); }
+    30% { opacity: 0.7; }
+    80% { opacity: 0.3; transform: translateY(-20px) scaleX(1.4); }
+    100% { opacity: 0; transform: translateY(-28px) scaleX(1.6); }
+  }
+
+  /* Tea liquid ripple */
+  .tea-liquid {
+    animation: liquid-shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes liquid-shimmer {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 1; }
+  }
+
+  /* Tea message */
+  .tea-message-box {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(180,130,40,0.3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+
+  .tea-message {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: #f5d97e;
+    line-height: 1.7;
+    font-weight: 600;
+  }
+
+  .tea-message-sub {
+    font-size: 17px;
+    color: rgba(240,200,140,0.7);
+    margin-top: 8px;
+  }
+
+  /* Sugar cube decoration */
+  .sugar-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .sugar-cube {
+    width: 12px;
+    height: 12px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  .sugar-cube:nth-child(2) { animation-delay: 0.3s; width: 10px; height: 10px; }
+  .sugar-cube:nth-child(3) { animation-delay: 0.6s; }
+  .sugar-cube:nth-child(4) { animation-delay: 0.9s; width: 10px; height: 10px; }
+  .sugar-cube:nth-child(5) { animation-delay: 1.2s; }
+
+  @keyframes sparkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.1); }
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(180,130,40,0.15);
+    animation: fadeUp 1s ease 1s both;
+  }
+
+  .footer-name {
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    color: rgba(240,190,80,0.8);
+    margin-bottom: 8px;
+  }
+
+  .footer-ornament {
+    font-size: 20px;
+    color: rgba(240,190,80,0.4);
+    letter-spacing: 8px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating petals */
+  .petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -20px;
+    font-size: 14px;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { top: -20px; opacity: 0.8; transform: rotate(0deg) translateX(0); }
+    100% { top: 110%; opacity: 0; transform: rotate(360deg) translateX(40px); }
+  }
+</style>
+
+<div id="eid-root">
+  <div class="bg-pattern"></div>
+
+  <div class="stars" id="stars"></div>
+  <div class="petals" id="petals"></div>
+
+  <div class="rope-line"></div>
+  <div class="lanterns" id="lanterns">
+    <div class="lantern-wrap">
+      <div class="lantern-rope"></div>
+      <div class="lantern-body"><div class="lantern-glow"></div></div>
+      <div class="lantern-bottom"></div>
+    </div>
+    <div class="lantern-wrap">
+      <div class="lantern-rope" style="height:80px"></div>
+      <div class="lantern-body" style="background:linear-gradient(135deg,#d04020,#901010,#600000);box-shadow:0 0 18px rgba(220,80,40,0.7)"><div class="lantern-glow"></div></div>
+      <div class="lantern-bottom" style="background:linear-gradient(to bottom,#901010,#500000)"></div>
+    </div>
+    <div class="lantern-wrap">
+      <div class="lantern-rope" style="height:50px"></div>
+      <div class="lantern-body" style="background:linear-gradient(135deg,#40a020,#206010,#104000);box-shadow:0 0 18px rgba(80,200,40,0.6)"><div class="lantern-glow"></div></div>
+      <div class="lantern-bottom" style="background:linear-gradient(to bottom,#206010,#103000)"></div>
+    </div>
+    <div class="lantern-wrap">
+      <div class="lantern-rope" style="height:70px"></div>
+      <div class="lantern-body"><div class="lantern-glow"></div></div>
+      <div class="lantern-bottom"></div>
+    </div>
+    <div class="lantern-wrap">
+      <div class="lantern-rope" style="height:45px"></div>
+      <div class="lantern-body" style="background:linear-gradient(135deg,#d04020,#901010,#600000);box-shadow:0 0 18px rgba(220,80,40,0.7)"><div class="lantern-glow"></div></div>
+      <div class="lantern-bottom" style="background:linear-gradient(to bottom,#901010,#500000)"></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="bismillah">﷽</div>
+    <span class="moon-deco">🌙✨</span>
+    <div class="eid-title">عيد الأضحى المبارك</div>
+    <div class="eid-sub">تقبّل الله منّا ومنكم</div>
+
+    <div class="divider">
+      <div class="divider-line left"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-diamond" style="width:5px;height:5px;opacity:0.5;margin:0 -4px"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="greetings">
+      <div class="greeting-card">
+        <div class="greeting-text">كل عام وأنتم بألف خير وسعادة 🌿</div>
+      </div>
+      <div class="greeting-card">
+        <div class="greeting-text">عساكم من عوادة، وعيدكم مبارك</div>
+        <div class="greeting-text" style="font-size:20px;color:rgba(245,220,180,0.7);margin-top:6px">ودام الله فرحتكم وجمعتكم</div>
+      </div>
+      <div class="greeting-card">
+        <div class="greeting-text">من قلبي أهنئكم بهذه المناسبة</div>
+        <div class="greeting-text" style="font-size:20px;color:rgba(245,220,180,0.7);margin-top:6px">وأسأل الله أن يتقبّل منّا ومنكم صالح الأعمال 🤲</div>
+      </div>
+    </div>
+
+    <div class="tea-section">
+      <div class="tea-card">
+        <div class="tea-label">☕ الشاي العراقي الأصيل</div>
+
+        <div class="tea-cup-container">
+          <svg class="tea-cup-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#c8860a"/>
+                <stop offset="50%" style="stop-color:#a06008"/>
+                <stop offset="100%" style="stop-color:#7a4404"/>
+              </linearGradient>
+              <linearGradient id="teaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#c45a10"/>
+                <stop offset="100%" style="stop-color:#7a2c08"/>
+              </linearGradient>
+              <linearGradient id="saucerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#d49020"/>
+                <stop offset="100%" style="stop-color:#8a5808"/>
+              </linearGradient>
+              <clipPath id="cupClip">
+                <path d="M32 58 L28 98 Q60 106 92 98 L88 58 Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- Steam -->
+            <g style="transform-origin:60px 58px">
+              <path class="steam-path" d="M46 54 Q42 46 46 40 Q50 34 46 28" stroke="rgba(255,230,180,0.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path class="steam-path" d="M60 52 Q56 44 60 38 Q64 32 60 26" stroke="rgba(255,230,180,0.5)" stroke-width="2" fill="none" stroke-linecap="round" style="animation-delay:0.4s"/>
+              <path class="steam-path" d="M74 54 Q70 46 74 40 Q78 34 74 28" stroke="rgba(255,230,180,0.5)" stroke-width="2" fill="none" stroke-linecap="round" style="animation-delay:0.8s"/>
+            </g>
+
+            <!-- Saucer -->
+            <ellipse cx="60" cy="100" rx="42" ry="8" fill="url(#saucerGrad)" opacity="0.9"/>
+            <ellipse cx="60" cy="98" rx="38" ry="5" fill="none" stroke="rgba(240,180,60,0.4)" stroke-width="1"/>
+
+            <!-- Cup body -->
+            <path d="M32 58 L28 98 Q60 106 92 98 L88 58 Z" fill="url(#cupGrad)"/>
+            <!-- Cup shine -->
+            <path d="M36 62 L34 92" stroke="rgba(255,220,100,0.15)" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Tea liquid -->
+            <g clip-path="url(#cupClip)">
+              <rect class="tea-liquid" x="20" y="70" width="80" height="40" fill="url(#teaGrad)"/>
+              <!-- Liquid surface shine -->
+              <ellipse cx="60" cy="70" rx="28" ry="3" fill="rgba(220,120,40,0.5)"/>
+            </g>
+
+            <!-- Cup rim -->
+            <ellipse cx="60" cy="58" rx="28" ry="5" fill="url(#cupGrad)" stroke="rgba(240,180,60,0.5)" stroke-width="1"/>
+
+            <!-- Handle -->
+            <path d="M88 65 Q104 65 104 78 Q104 91 88 91" stroke="url(#cupGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M88 67 Q101 67 101 78 Q101 89 88 89" stroke="rgba(200,140,40,0.3)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+            <!-- Gold rim line -->
+            <ellipse cx="60" cy="58" rx="27" ry="4.5" fill="none" stroke="rgba(255,210,60,0.7)" stroke-width="0.5"/>
+
+            <!-- Sugar cube on saucer -->
+            <rect x="22" y="93" width="9" height="7" rx="1.5" fill="rgba(255,255,255,0.6)" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+            <line x1="22" y1="96.5" x2="31" y2="96.5" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          </svg>
+        </div>
+
+        <div class="tea-message-box">
+          <div class="tea-message">اشرب چايك لايبرد 🫖</div>
+          <div class="tea-message-sub">من سيف عادل، بحرارة القلب العراقي</div>
+        </div>
+
+        <div style="font-family:'Amiri',serif;font-size:17px;color:rgba(240,200,140,0.75);line-height:1.8;margin-top:12px">
+          الشاي العراقي ما يطيب إلا بالأهل والأحبة<br>
+          وأحلى عيد هو اللي نقعده سوه 🌿
+        </div>
+
+        <div class="sugar-row">
+          <div class="sugar-cube"></div>
+          <div class="sugar-cube"></div>
+          <div class="sugar-cube"></div>
+          <div class="sugar-cube"></div>
+          <div class="sugar-cube"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-name">سيف عادل 🌙</div>
+      <div class="footer-ornament">✦ ✦ ✦</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Generate stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
+    const size = 1.5 + Math.random() * 2.5;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    starsContainer.appendChild(star);
+  }
+
+  // Generate floating petals / sparkles
+  const petalsContainer = document.getElementById('petals');
+  const petalChars = ['✨', '🌙', '⭐', '✦', '❋'];
+  for (let i = 0; i < 12; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.textContent = petalChars[Math.floor(Math.random() * petalChars.length)];
+    petal.style.left = Math.random() * 100 + '%';
+    petal.style.animationDelay = Math.random() * 10 + 's';
+    petal.style.animationDuration = (8 + Math.random() * 8) + 's';
+    petal.style.fontSize = (10 + Math.random() * 10) + 'px';
+    petalsContainer.appendChild(petal);
+  }
+</script>
